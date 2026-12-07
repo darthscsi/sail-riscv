@@ -25,6 +25,29 @@ function zvk_check_encdec(EGW : nat, EGS : nat1) -> bool = {
   (unsigned(vl) % EGS == 0) & (unsigned(vstart) % EGS == 0) & LMUL_times_VLEN >= EGW & vstart_in_bounds
 }
 
+// A scalar element group of EGW bits (the vs2 operand of the .vs forms)
+// occupies ceil(EGW / VLEN) registers. Its register number must be aligned
+// to that EMUL, and the group must not overlap the vd register group.
+function zvk_valid_scalar_eg(vs2 : vregidx, vd : vregidx, LMUL_pow : int, EGW : nat1) -> bool = {
+  let vs2_size : nat1 = if EGW > vlen then (EGW + vlen - 1) / vlen else 1;
+  let vd_size = 2 ^ max(LMUL_pow, 0);
+  let vs2_int = unsigned(vregidx_bits(vs2));
+  let vd_int  = unsigned(vregidx_bits(vd));
+  (vs2_int % vs2_size == 0) & ((vs2_int + vs2_size <= vd_int) | (vd_int + vd_size <= vs2_int))
+}
+
+// Read 128-bit element group i (four 32-bit elements) of the register
+// group that starts at vs. The caller must have checked that the element
+// group lies inside a valid register group.
+function zvk_read_eg128(vs : vregidx, i : nat) -> bits(128) =
+  read_single_element(32, 4 * i + 3, vs) @ read_single_element(32, 4 * i + 2, vs) @
+  read_single_element(32, 4 * i + 1, vs) @ read_single_element(32, 4 * i, vs)
+
+// Utility types for Zvkg and Zvkgs
+// ----------------------------------------------------------------------
+
+enum zvkg_form = {ZVKG_VV, ZVKG_VS}
+
 // Utility functions for Zvknh[ab]
 // ----------------------------------------------------------------------
 
