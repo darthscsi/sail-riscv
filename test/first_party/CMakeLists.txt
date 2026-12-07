@@ -97,6 +97,7 @@ set(common_deps
     "src/common/nanoprintf.h"
     "src/common/runtime.c"
     "src/common/runtime.h"
+    "src/common/test_zvkgs.h"
 )
 
 set(tests)
@@ -138,6 +139,7 @@ add_first_party_test("test_misaligned_page_straddle_hlv_hsv_g_stage.S")
 add_first_party_test("test_misaligned_page_straddle_hlv_hsv_vs_stage.S")
 add_first_party_test("test_indexed_segment_store_eew_overlap.S")
 add_first_party_test("test_illegal_instr_xtval_no_zca.S")
+add_first_party_test("test_zvkg_only.c")
 
 add_first_party_override_test("test_sew_elen_bound.S" "elen_32.json")
 add_first_party_override_test("test_satp_physaddr_bits.S" "satp_physaddr_bits.json")
@@ -151,6 +153,7 @@ add_first_party_override_test("test_vs_ebreak_double_trap_xtval_zero_gva.S" "ssd
 add_first_party_override_test("test_mideleg_read_only_one.S" "mideleg_read_only_one.json")
 
 add_first_party_experimental_test("test_zilx.S")
+add_first_party_experimental_test("test_zvkgs.c")
 
 add_first_party_test_with_config("test_tval_truncate_invalid_physaddr.S" "rv64gcvh_zfbfmin" 64 "tval_truncate_invalid_physaddr.json")
 
