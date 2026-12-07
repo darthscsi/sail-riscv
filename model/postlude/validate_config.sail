@@ -373,6 +373,10 @@ private function check_vext_config() -> bool = {
     valid = false;
     print_endline("Zvbc is enabled but Zve64x and V are disabled: Zvbc requires Zve64x or V.");
   };
+  if (config extensions.Zvbc32e.supported : bool) & not(hartSupports(Ext_Zve32x)) then {
+    valid = false;
+    print_endline("Zvbc32e is enabled but Zve32x is disabled: Zvbc32e requires Zve32x.");
+  };
   if (config extensions.Zvkb.supported : bool) & not(hartSupports(Ext_Zve32x)) then {
     valid = false;
     print_endline("Zvkb is enabled but Zve32x is disabled: Zvkb requires Zve32x.");

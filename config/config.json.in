@@ -1036,6 +1036,9 @@
     "Zvbc": {
       "supported": @CONFIG_ELEN_IS_64@
     },
+    "Zvbc32e": {
+      "supported": true
+    },
     "Zvkb": {
       "supported": false
     },

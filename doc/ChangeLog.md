@@ -1,5 +1,8 @@
 # Release notes for the next version
 
+- The following unratified extensions have been added:
+  - Zvbc32e
+
 - Important issues addressed and bugs fixed:
   - https://github.com/riscv/sail-riscv/issues/2183: fixed `tdata1` writes not updating the trigger type correctly
 

@@ -442,6 +442,10 @@ function clause hartSupports(Ext_Zvbb) = config extensions.Zvbb.supported
 enum clause extension = Ext_Zvbc
 mapping clause extensionName = Ext_Zvbc <-> "zvbc"
 function clause hartSupports(Ext_Zvbc) = config extensions.Zvbc.supported
+// Vector Carryless Multiplication for SEW <= 32
+enum clause extension = Ext_Zvbc32e
+mapping clause extensionName = Ext_Zvbc32e <-> "zvbc32e"
+function clause hartSupports(Ext_Zvbc32e) = sys_enable_experimental_extensions() & config extensions.Zvbc32e.supported
 // Vector Cryptography Bit-manipulation
 enum clause extension = Ext_Zvkb
 mapping clause extensionName = Ext_Zvkb <-> "zvkb"
@@ -776,6 +780,7 @@ function currentlyEnabled_measure(ext : extension) -> int =
     Ext_Sv39 => 2, // > S
     Ext_Zfh => 2, // > F
     Ext_Zvbb => 2, // > Zve32x
+    Ext_Zvbc32e => 2, // > Zve32x
     Ext_Zve32f => 2, // > Zve32x
     Ext_Zve64x => 2, // > Zve32x
     Ext_Zcmop => 2, // > Zca
@@ -922,6 +927,7 @@ let extensions_ordered_for_isa_string = [
   // Zvb
   Ext_Zvbb,
   Ext_Zvbc,
+  Ext_Zvbc32e,
 
   // Zve
   Ext_Zve32f,
